@@ -28,4 +28,18 @@
     <color name="blackInverseTrans80">#CCFFFFFF</color>
     <color name="blackInverseTrans90">#E6FFFFFF</color>
 
+    <!-- Settings card backgrounds — opaque enough to read over any wallpaper -->
+    <!-- Light theme: 90% opaque white; night overrides this to 80% opaque black -->
+    <color name="settingsCardBg">#E6FFFFFF</color>
+    <color name="settingsCardDark">#CC000000</color>
+    <color name="settingsCardLight">#E6FFFFFF</color>
+
+    <!-- Material 3 slot colors (monochrome) -->
+    <color name="m3OnSurfaceVariantLight">#FF444444</color>
+    <color name="m3SurfaceHighestLight">#FFEDEDED</color>
+    <color name="m3OutlineLight">#FFD8D8D8</color>
+    <color name="m3OnSurfaceVariantDark">#FFB3B3B3</color>
+    <color name="m3SurfaceHighestDark">#FF2E2E2E</color>
+    <color name="m3OutlineDark">#FF4A4A4A</color>
+
 </resources>

@@ -28,6 +28,9 @@ import app.olauncher.helper.showKeyboard
 class AppDrawerAdapter(
     private var flag: Int,
     private val appLabelGravity: Int,
+    private val textSizeScale: Float,
+    private val fontKey: String,
+    private val customFontPath: String = "",
     private val appClickListener: (AppModel) -> Unit,
     private val appInfoListener: (AppModel) -> Unit,
     private val appDeleteListener: (AppModel) -> Unit,
@@ -59,6 +62,7 @@ class AppDrawerAdapter(
         }
     }
 
+
     private var autoLaunch = true
     private var isBangSearch = false
     private var autoLaunchedQuery: String? = null
@@ -70,7 +74,7 @@ class AppDrawerAdapter(
     var appFilteredList: MutableList<AppModel> = mutableListOf()
 
     override fun getItemViewType(position: Int): Int {
-        return when (appFilteredList.getOrNull(position)) {
+        return when (getItem(position)) {
             is AppModel.PrivateSpaceHeader -> VIEW_TYPE_PRIVATE_HEADER
             else -> VIEW_TYPE_APP
         }
@@ -99,11 +103,16 @@ class AppDrawerAdapter(
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         try {
             if (appFilteredList.isEmpty() || position == RecyclerView.NO_POSITION) return
-            val appModel = appFilteredList[holder.bindingAdapterPosition]
+            // Read from ListAdapter's current list so indexing always matches what
+            // the RecyclerView is actually displaying, even mid-diff.
+            val appModel = getItem(holder.bindingAdapterPosition)
             when (holder) {
                 is PrivateSpaceHeaderViewHolder -> {
                     holder.bind(
                         appLabelGravity,
+                        textSizeScale,
+                        fontKey,
+                        customFontPath,
                         privateSpaceToggleListener,
                         privateSpaceSettingsListener,
                     )
@@ -112,6 +121,9 @@ class AppDrawerAdapter(
                 is ViewHolder -> holder.bind(
                     flag,
                     appLabelGravity,
+                    textSizeScale,
+                    fontKey,
+                    customFontPath,
                     myUserHandle,
                     appModel,
                     appClickListener,
@@ -134,10 +146,10 @@ class AppDrawerAdapter(
                 isBangSearch = charSearch?.startsWith("!") ?: false
                 autoLaunch = allowAutoLaunch && (charSearch?.startsWith(" ")?.not() ?: true)
 
-                val appFilteredList = (if (charSearch.isNullOrBlank()) appsList
+                val appFilteredList = if (charSearch.isNullOrBlank()) appsList.toMutableList()
                 else appsList.filter { app ->
                     app !is AppModel.PrivateSpaceHeader && appLabelMatches(app.appLabel, charSearch)
-                } as MutableList<AppModel>)
+                } as MutableList<AppModel>
 
                 val filterResults = FilterResults()
                 filterResults.values = appFilteredList
@@ -149,7 +161,9 @@ class AppDrawerAdapter(
                 results?.values?.let {
                     val items = it as MutableList<AppModel>
                     appFilteredList = items
-                    submitList(appFilteredList) {
+                    // Submit a copy: the list stored in appFilteredList stays
+                    // mutable, while ListAdapter's currentList must stay untouched.
+                    submitList(items.toList()) {
                         autoLaunch(constraint?.toString())
                     }
                 }
@@ -193,7 +207,19 @@ class AppDrawerAdapter(
         )
         this.appsList = appsList
         this.appFilteredList = appsList
-        submitList(appsList)
+        submitList(appsList.toList())
+    }
+
+    /**
+     * Removes [appModel] (at [position] of the visible list) from both the full
+     * and filtered lists and pushes a fresh copy to ListAdapter so the diff
+     * produces the remove animation without corrupting the current list.
+     */
+    fun removeItem(appModel: AppModel, position: Int) {
+        if (position in 0 until appFilteredList.size)
+            appFilteredList.removeAt(position)
+        appsList.remove(appModel)
+        submitList(appFilteredList.toList())
     }
 
     fun launchFirstInList() {
@@ -205,9 +231,16 @@ class AppDrawerAdapter(
         RecyclerView.ViewHolder(binding.root) {
         fun bind(
             appLabelGravity: Int,
+            textSizeScale: Float,
+            fontKey: String,
+            customFontPath: String,
             toggleListener: () -> Unit,
             settingsListener: () -> Unit,
         ) = with(binding) {
+            val dm = root.context.resources.displayMetrics
+            val largePx = root.context.resources.getDimension(R.dimen.text_large) / dm.scaledDensity * dm.density * textSizeScale
+            privateSpaceTitle.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, largePx)
+            privateSpaceTitle.typeface = app.olauncher.helper.typefaceForKey(fontKey, customFontPath)
             privateSpaceTitle.gravity = appLabelGravity
             privateSpaceTitle.setOnClickListener { toggleListener() }
             privateSpaceTitle.setOnLongClickListener {
@@ -219,9 +252,14 @@ class AppDrawerAdapter(
 
     class ViewHolder(private val binding: AdapterAppDrawerBinding) :
         RecyclerView.ViewHolder(binding.root) {
+        private var renameWatcher: TextWatcher? = null
+
         fun bind(
             flag: Int,
             appLabelGravity: Int,
+            textSizeScale: Float,
+            fontKey: String,
+            customFontPath: String,
             myUserHandle: UserHandle,
             appModel: AppModel,
             clickListener: (AppModel) -> Unit,
@@ -233,6 +271,12 @@ class AppDrawerAdapter(
             appHideLayout.visibility = View.GONE
             renameLayout.visibility = View.GONE
             appTitle.visibility = View.VISIBLE
+
+            // Apply font scale to app title
+            val dm = root.context.resources.displayMetrics
+            val largePx = root.context.resources.getDimension(R.dimen.text_large) / dm.scaledDensity * dm.density * textSizeScale
+            appTitle.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, largePx)
+            appTitle.typeface = app.olauncher.helper.typefaceForKey(fontKey, customFontPath)
 
             // Show indicators in title based on app type and state
             appTitle.text = buildString {
@@ -275,7 +319,7 @@ class AppDrawerAdapter(
             // Configure rename behavior
             appRename.setOnClickListener {
                 if (appModel.appPackage.isNotEmpty()) {
-                    etAppRename.hint = getAppName(etAppRename.context, appModel.appPackage, appModel.user)
+                    etAppRename.hint = appModel.appLabel
                     etAppRename.setText(appModel.appLabel)
                     etAppRename.setSelectAllOnFocus(true)
                     renameLayout.visibility = View.VISIBLE
@@ -287,9 +331,14 @@ class AppDrawerAdapter(
             etAppRename.onFocusChangeListener = View.OnFocusChangeListener { _, hasFocus ->
                 appTitle.visibility = if (hasFocus) View.INVISIBLE else View.VISIBLE
             }
-            etAppRename.addTextChangedListener(object : TextWatcher {
+            // Replace the watcher from a previous bind instead of stacking another
+            // one, and never call PackageManager while typing: the hint is the
+            // current (or original) label, available without any IPC.
+            renameWatcher?.let { etAppRename.removeTextChangedListener(it) }
+            renameWatcher = object : TextWatcher {
                 override fun afterTextChanged(s: Editable?) {
-                    etAppRename.hint = getAppName(etAppRename.context, appModel.appPackage, appModel.user)
+                    if (s.isNullOrEmpty())
+                        etAppRename.hint = appModel.appLabel
                 }
 
                 override fun beforeTextChanged(
@@ -301,9 +350,9 @@ class AppDrawerAdapter(
                 }
 
                 override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                    etAppRename.hint = ""
                 }
-            })
+            }
+            etAppRename.addTextChangedListener(renameWatcher!!)
             etAppRename.setOnEditorActionListener { _, actionCode, _ ->
                 if (actionCode == EditorInfo.IME_ACTION_DONE) {
                     val renameLabel = etAppRename.text.toString().trim()

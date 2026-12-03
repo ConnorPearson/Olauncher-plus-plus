@@ -19,27 +19,21 @@ class MyAccessibilityService : AccessibilityService() {
         super.onServiceConnected()
     }
 
+    override fun onInterrupt() {
+
+    }
+
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
         try {
             val source: AccessibilityNodeInfo = event.source ?: return
             if (source.className != "android.widget.FrameLayout") return
 
-            when (source.contentDescription) {
-                getString(R.string.lock_layout_description) -> {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P)
-                        performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN)
-                }
-                // Home button for recents feature disabled
-                // getString(R.string.recents_layout_description) -> {
-                //     performGlobalAction(GLOBAL_ACTION_RECENTS)
-                // }
+            if (source.contentDescription == getString(R.string.lock_layout_description)) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P)
+                    performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN)
             }
         } catch (e: Exception) {
             return
         }
-    }
-
-    override fun onInterrupt() {
-
     }
 }

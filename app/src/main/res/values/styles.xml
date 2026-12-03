@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+    <style name="AppTheme" parent="Theme.Material3.DayNight.NoActionBar">
 
         <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
 
@@ -27,9 +27,20 @@
         <!--        <item name="android:windowTranslucentStatus">false</item>-->
         <!--        <item name="android:windowTranslucentNavigation">true</item>-->
 
+        <!-- Material 3 color slots, kept monochrome to preserve the
+             launcher's minimal black-and-white identity -->
         <item name="colorPrimary">@color/black</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/black</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/black</item>
+        <item name="colorOnSurfaceVariant">@color/m3OnSurfaceVariantLight</item>
+        <item name="colorSurfaceContainerHighest">@color/m3SurfaceHighestLight</item>
+        <item name="colorOutline">@color/m3OutlineLight</item>
+        <item name="colorOutlineVariant">@color/m3OutlineLight</item>
+
         <item name="colorPrimaryDark">@android:color/darker_gray</item>
-        <item name="colorAccent">@color/black</item>
 
         <item name="primaryColor">@color/black</item>
         <item name="primaryInverseColor">@color/blackInverse</item>
@@ -56,6 +67,27 @@
     <!-- Applied over AppTheme when bold font is enabled -->
     <style name="BoldFontOverlay">
         <item name="mainFontFamily">sans-serif</item>
+    </style>
+
+    <!-- Font family overlays for the font picker -->
+    <style name="FontSansLightOverlay">
+        <item name="mainFontFamily">sans-serif-light</item>
+    </style>
+    <style name="FontSansOverlay">
+        <item name="mainFontFamily">sans-serif</item>
+    </style>
+    <style name="FontSerifOverlay">
+        <item name="mainFontFamily">serif</item>
+    </style>
+    <style name="FontMonoOverlay">
+        <item name="mainFontFamily">monospace</item>
+    </style>
+    <style name="FontCondensedOverlay">
+        <item name="mainFontFamily">sans-serif-condensed</item>
+    </style>
+    <!-- Ndot: loaded programmatically from /system/fonts/Ndot-55.otf; falls back to sans-serif-light -->
+    <style name="FontNdotOverlay">
+        <item name="mainFontFamily">sans-serif-light</item>
     </style>
 
     <style name="WindowAnimationTransition">
@@ -145,6 +177,51 @@
     <style name="NoWindowAnimation" parent="android:Animation">
         <item name="android:windowEnterAnimation">@null</item>
         <item name="android:windowExitAnimation">@null</item>
+    </style>
+
+    <!-- ============ Material 3 settings widgets ============ -->
+
+    <!-- Section container: translucent so the wallpaper still shows through -->
+    <style name="SettingsCard" parent="Widget.Material3.CardView.Outlined">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="cardCornerRadius">28dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardBackgroundColor">@color/settingsCardBg</item>
+    </style>
+
+    <!-- Boolean rows use the M3 switch -->
+    <style name="SettingsSwitch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">center_vertical|end</item>
+        <item name="android:paddingEnd">4dp</item>
+    </style>
+
+    <!-- Choice rows show the current value as an M3 text button -->
+    <style name="SettingsValueButton" parent="Widget.Material3.Button.TextButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">end|center_vertical</item>
+        <item name="android:textSize">@dimen/text_small</item>
+        <item name="android:textColor">?attr/primaryColor</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:minWidth">32dp</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:padding">8dp</item>
+    </style>
+
+    <!-- Full-row text actions (set launcher, about, share links...) -->
+    <style name="SettingsActionButton" parent="Widget.Material3.Button.TextButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">@dimen/text_small</item>
+        <item name="android:textColor">?attr/primaryColor</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:padding">8dp</item>
     </style>
 
 </resources>

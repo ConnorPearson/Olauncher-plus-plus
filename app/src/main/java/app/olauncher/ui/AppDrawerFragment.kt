@@ -85,8 +85,20 @@ class AppDrawerFragment : BaseFragment() {
         else if (flag in Constants.FLAG_SET_HOME_APP_1..Constants.FLAG_SET_CALENDAR_APP)
             binding.search.queryHint = "Please select an app"
         try {
-            searchTextView = binding.search.findViewById(R.id.search_src_text)
-            searchTextView?.gravity = prefs.appLabelAlignment
+            searchTextView = binding.search.findViewById(androidx.appcompat.R.id.search_src_text)
+            searchTextView?.gravity = prefs.homeAlignment
+            val dm = resources.displayMetrics
+            val largePx = resources.getDimension(R.dimen.text_large) / dm.scaledDensity * dm.density * prefs.textSizeScale
+            searchTextView?.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, largePx)
+            searchTextView?.typeface = app.olauncher.helper.typefaceForKey(prefs.fontFamily, prefs.customFontPath)
+            
+            // Also apply font to the hint text
+            try {
+                val hintTextView = binding.search.findViewById<TextView>(androidx.appcompat.R.id.search_src_text)
+                hintTextView?.typeface = app.olauncher.helper.typefaceForKey(prefs.fontFamily, prefs.customFontPath)
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -149,7 +161,10 @@ class AppDrawerFragment : BaseFragment() {
     private fun initAdapter() {
         adapter = AppDrawerAdapter(
             flag,
-            prefs.appLabelAlignment,
+            prefs.homeAlignment,
+            prefs.textSizeScale,
+            prefs.fontFamily,
+            prefs.customFontPath,
             appClickListener = { appModel ->
                 viewModel.selectedApp(appModel, flag)
                 if (flag == Constants.FLAG_LAUNCH_APP || flag == Constants.FLAG_HIDDEN_APPS)
@@ -195,9 +210,7 @@ class AppDrawerFragment : BaseFragment() {
                     requireContext().showToast("Hiding pinned shortcuts is not supported")
                     return@AppDrawerAdapter
                 }
-                adapter.appFilteredList.removeAt(position)
-                adapter.notifyItemRemoved(position)
-                adapter.appsList.remove(appModel)
+                adapter.removeItem(appModel, position)
 
                 val newSet = mutableSetOf<String>()
                 newSet.addAll(prefs.hiddenApps)

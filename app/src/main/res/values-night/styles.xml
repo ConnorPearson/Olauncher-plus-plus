@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <style name="AppTheme" parent="Theme.AppCompat.NoActionBar">
+    <style name="AppTheme" parent="Theme.Material3.DayNight.NoActionBar">
 
         <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
 
@@ -27,9 +27,19 @@
         <!--        <item name="android:windowTranslucentStatus">false</item>-->
         <!--        <item name="android:windowTranslucentNavigation">true</item>-->
 
+        <!-- Material 3 color slots, monochrome dark -->
         <item name="colorPrimary">@color/white</item>
+        <item name="colorOnPrimary">@color/black</item>
+        <item name="colorSecondary">@color/white</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <item name="colorSurface">@color/black</item>
+        <item name="colorOnSurface">@color/white</item>
+        <item name="colorOnSurfaceVariant">@color/m3OnSurfaceVariantDark</item>
+        <item name="colorSurfaceContainerHighest">@color/m3SurfaceHighestDark</item>
+        <item name="colorOutline">@color/m3OutlineDark</item>
+        <item name="colorOutlineVariant">@color/m3OutlineDark</item>
+
         <item name="colorPrimaryDark">@android:color/darker_gray</item>
-        <item name="colorAccent">@color/white</item>
 
         <item name="primaryColor">@color/white</item>
         <item name="primaryInverseColor">@color/whiteInverse</item>

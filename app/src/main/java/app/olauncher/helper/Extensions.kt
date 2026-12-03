@@ -1,7 +1,6 @@
 package app.olauncher.helper
 
 import android.app.Activity
-import android.app.AppOpsManager
 import android.app.SearchManager
 import android.app.role.RoleManager
 import android.content.ComponentName
@@ -22,7 +21,6 @@ import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
 import androidx.annotation.RequiresApi
 import app.olauncher.BuildConfig
-import app.olauncher.R
 import app.olauncher.data.Constants
 import java.util.Calendar
 import java.util.Locale
@@ -176,38 +174,6 @@ fun Context.isCountryIn(): Boolean {
     return country.equals("IN", ignoreCase = true)
 }
 
-@RequiresApi(Build.VERSION_CODES.Q)
-fun Context.appUsagePermissionGranted(): Boolean {
-    val appOpsManager = getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
-    return appOpsManager.unsafeCheckOpNoThrow(
-        "android:get_usage_stats",
-        android.os.Process.myUid(),
-        packageName
-    ) == AppOpsManager.MODE_ALLOWED
-}
-
-fun Context.formattedTimeSpent(timeSpent: Long): String {
-    val seconds = timeSpent / 1000
-    val minutes = seconds / 60
-    val hours = minutes / 60
-    val remainingMinutes = minutes % 60
-    return when {
-        timeSpent == 0L -> "0m"
-
-        hours > 0 -> getString(
-            R.string.time_spent_hour,
-            hours.toString(),
-            remainingMinutes.toString()
-        )
-
-        minutes > 0 -> {
-            getString(R.string.time_spent_min, minutes.toString())
-        }
-
-        else -> "<1m"
-    }
-}
-
 fun Long.convertEpochToMidnight(): Long {
     val calendar = Calendar.getInstance()
     calendar.timeInMillis = this
@@ -232,4 +198,39 @@ fun Long.hasBeenMinutes(minutes: Int): Boolean =
 
 fun Int.dpToPx(): Int {
     return (this * Resources.getSystem().displayMetrics.density).toInt()
+}
+
+/**
+ * Resolves a [Constants.FontFamily] key to a [android.graphics.Typeface].
+ * Falls back to the default typeface if the key is unrecognised or the font file is missing.
+ */
+fun typefaceForKey(key: String, customPath: String = ""): android.graphics.Typeface {
+    // If custom path is provided, try to load from it first
+    if (customPath.isNotEmpty()) {
+        try {
+            val f = java.io.File(customPath)
+            if (f.exists()) return android.graphics.Typeface.createFromFile(f)
+        } catch (_: Exception) {
+            // Fall through to default handling
+        }
+    }
+    
+    return when (key) {
+        Constants.FontFamily.SYSTEM -> android.graphics.Typeface.DEFAULT
+        Constants.FontFamily.SANS_LIGHT -> android.graphics.Typeface.create("sans-serif-light", android.graphics.Typeface.NORMAL)
+        Constants.FontFamily.SANS -> android.graphics.Typeface.SANS_SERIF
+        Constants.FontFamily.SERIF -> android.graphics.Typeface.SERIF
+        Constants.FontFamily.MONO -> android.graphics.Typeface.MONOSPACE
+        Constants.FontFamily.CONDENSED -> android.graphics.Typeface.create("sans-serif-condensed", android.graphics.Typeface.NORMAL)
+        Constants.FontFamily.NDOT -> {
+            try {
+                val f = java.io.File(Constants.FontFamily.NDOT_PATH)
+                if (f.exists()) android.graphics.Typeface.createFromFile(f)
+                else android.graphics.Typeface.create("sans-serif-light", android.graphics.Typeface.NORMAL)
+            } catch (_: Exception) {
+                android.graphics.Typeface.create("sans-serif-light", android.graphics.Typeface.NORMAL)
+            }
+        }
+        else -> android.graphics.Typeface.DEFAULT
+    }
 }

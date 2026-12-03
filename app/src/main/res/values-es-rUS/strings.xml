@@ -3,7 +3,6 @@
     <string name="app">App</string>
     <string name="set_as_default_launcher">Establecer como lanzador principal</string>
     <string name="set_as_default_launcher_u"><u>Establecer como lanzador principal</u></string>
-    <string name="set_as_default_launcher_first">Primero configure Olauncher como predeterminado</string>
     <string name="app_text_color">Color del texto</string>
     <string name="double_tap_to_lock_screen">Tocar dos veces para bloquear</string>
     <string name="admin_permission_message">Olauncher promete usar el permiso de accesibilidad de manera responsable. Olauncher no recopila ni comparte ningún dato.</string>
@@ -24,7 +23,6 @@
     <string name="donate">Donar</string>
     <string name="swipe_up_for_apps">1. Deslice hacia arriba para ver todas las aplicaciones\n2. Mantenga pulsado en cualquier lugar para la configuración</string>
     <string name="apps_on_home_screen">Aplicaciones en la pantalla de inicio</string>
-    <string name="daily_wallpaper_update">Nuevo fondo de pantalla diario</string>
     <string name="left">Izquierda</string>
     <string name="right">Derecha</string>
     <string name="center">Centro</string>
@@ -59,12 +57,7 @@
     <string name="rate_us_message">Hola, no volverá a ver este mensaje.\n\nSi Olauncher le está resultando útil, ¿podría dejarnos una reseña de 5 estrellas? Significaría muchísimo para nosotros. ¡Gracias!</string>
     <string name="share_message">¡Necesitamos su ayuda! Creemos que todos deberían conocer Olauncher y sus beneficios, pero no podemos hacerlo solos.\n\n¿Podría compartir Olauncher con sus amigos, familiares y seguidores? ¡Gracias por su apoyo! ❤</string>
     <string name="keyboard_message">Hola, el teclado es la forma más rápida de encontrar y abrir aplicaciones en Olauncher. ¿Podemos pedirle que lo mantenga activado por unos días más y luego decida?\n\nLa decisión siempre es suya.</string>
-    <string name="digital_wellbeing_message">Si desea establecer límites de tiempo para determinadas aplicaciones, la función Bienestar Digital de Android puede ayudarle a hacerlo.
-        \n\nBusque Bienestar Digital en la configuración de su teléfono y habilítelo.</string>
-    <string name="app_usage_message">Para mostrar/ocultar el tiempo de pantalla en la pantalla de inicio, permita o deniegue el permiso de uso de la aplicación.
-        \n\nNota: No se recopilan datos de uso de la aplicación. Todo se procesa en su dispositivo.</string>
     <string name="pro_message">Olauncher también tiene una versión pro llamada Pro Launcher. Tiene funciones adicionales como clima, widgets, fuentes, carpetas, fondos AMOLED, etc.\n\nTambién es la mejor manera de apoyar a los desarrolladores de Olauncher. ¡Échele un vistazo!</string>
-    <string name="wallpaper_message">Olauncher ofrece hermosos fondos de pantalla nuevos a diario. Dele un nuevo look a su pantalla de inicio cada día, ¡gratis!\n\n¿Quiere probarlo?</string>
     <string name="accessibility_service_description">El permiso de accesibilidad es necesario para habilitar el gesto de doble toque para bloquear. Ningún dato obtenido por Olauncher a través de este servicio saldrá de su dispositivo.</string>
     <string name="support_olauncher_for_free">Apoye Olauncher de forma gratuita utilizando nuestro enlace de afiliado de Amazon.</string>
     <string name="support_olauncher_message">Cada vez que compre algo usando nuestro enlace, obtenemos una pequeña comisión. Por favor, guarde el enlace y úselo cada vez que compre en línea. ¡Gracias!</string>
@@ -111,8 +104,6 @@
     <string name="swipe_right_app_enabled">Deslizar a la derecha - Activado</string>
     <string name="swipe_left_app_disabled">Deslizar a la izquierda - Desactivado</string>
     <string name="swipe_right_app_disabled">Deslizar a la derecha - Desactivado</string>
-    <string name="your_wallpaper_will_update_shortly">El fondo de pantalla se actualizará en breve</string>
-    <string name="olauncher_is_not_default_launcher">Olauncher no es el lanzador principal. La actualización diaria del fondo de pantalla puede fallar.</string>
     <string name="long_press_to_enable">Mantenga presionado para habilitar</string>
     <string name="no_hidden_apps">Sin aplicaciones ocultas</string>
     <string name="hidden_apps">Aplicaciones ocultas</string>
@@ -121,7 +112,6 @@
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">¿Está usando su teléfono, o el teléfono lo usa a usted?</string>
     <string name="about_olauncher">Acerca de y preguntas frecuentes</string>
     <string name="learn_more">Más información</string>
-    <string name="screen_time">Tiempo de pantalla</string>
     <string name="did_you_know">¿Lo sabía?</string>
     <string name="leave_a_review">Dejar una reseña</string>
     <string name="review_message">Olauncher es gratis y siempre lo será. No tiene anuncios, no recopila datos y reduce su tiempo de pantalla, lo que se traduce en una vida más saludable.\n\nEsperamos que lo disfrute. Cuéntenos qué le parece.</string>

@@ -1,16 +1,13 @@
-apply plugin: 'com.android.application'
-apply plugin: 'kotlin-android'
+plugins {
+    alias(libs.plugins.android.application)
+}
 
 android {
-    compileSdk 36
+    compileSdk 37
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
-    }
-
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
     }
 
     defaultConfig {
@@ -24,10 +21,20 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        release {
+            storeFile file(System.getProperty("user.home") + "/.android/debug.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
+    }
     buildTypes {
         release {
             debuggable false
             minifyEnabled true
+            shrinkResources true
+            signingConfig signingConfigs.release
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {
@@ -41,6 +48,13 @@ android {
         viewBinding = true
         buildConfig = true
     }
+    lint {
+        // Baseline holds the pre-existing findings (missing fork-string
+        // translations, ShortcutQuery NewApi on API 24) so only new
+        // issues fail the build.
+        baseline = file("lint-baseline.xml")
+        abortOnError = true
+    }
     dependenciesInfo {
         includeInApk = false
         includeInBundle = true
@@ -49,23 +63,17 @@ android {
 }
 
 dependencies {
-    implementation fileTree(dir: "libs", include: ["*.jar"])
-    implementation libs.kotlin.stdlib
     implementation libs.core.ktx
     implementation libs.appcompat
     implementation libs.recyclerview
 
     // Android lifecycle
-    implementation libs.lifecycle.extensions
     implementation libs.lifecycle.viewmodel.ktx
 
     // Navigation
     implementation libs.navigation.fragment.ktx
 
-    // Work Manager
-    implementation libs.work.runtime.ktx
-
-    //Material dependency
+    // Material dependency
     implementation libs.material
 
     testImplementation libs.junit

@@ -24,6 +24,7 @@ import androidx.navigation.findNavController
 import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
 import app.olauncher.databinding.ActivityMainBinding
+import app.olauncher.helper.OlLogger
 import app.olauncher.helper.getColorFromAttr
 import app.olauncher.helper.hasBeenDays
 import app.olauncher.helper.hasBeenHours
@@ -39,7 +40,6 @@ import app.olauncher.helper.isTablet
 import app.olauncher.helper.openUrl
 import app.olauncher.helper.rateApp
 import app.olauncher.helper.resetLauncherViaFakeActivity
-import app.olauncher.helper.setPlainWallpaper
 import app.olauncher.helper.shareApp
 import app.olauncher.helper.showLauncherSelector
 import app.olauncher.helper.showMessageDialog
@@ -61,24 +61,34 @@ class MainActivity : AppCompatActivity() {
     private var launcherAppsCallback: LauncherApps.Callback? = null
     private var messageDialog: OlDialog? = null
 
+    // True while a system document picker (config export/import) is in the
+    // foreground. onStop must not pop the nav stack in that window or the
+    // SettingsFragment awaiting the result is destroyed, its result callback
+    // never runs, and the exported file stays 0 bytes.
+    var documentPickerActive = false
+
 //    override fun onBackPressed() {
 //        if (navController.currentDestination?.id != R.id.mainFragment)
 //            super.onBackPressed()
 //    }
 
-    override fun attachBaseContext(context: Context) {
-        val newConfig = Configuration(context.resources.configuration)
-        newConfig.fontScale = Prefs(context).textSizeScale
-        applyOverrideConfiguration(newConfig)
-        super.attachBaseContext(context)
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         prefs = Prefs(this)
+        OlLogger.init(this)
+        OlLogger.i("MainActivity", "onCreate – savedInstanceState=${savedInstanceState != null}")
         if (isEinkDisplay()) prefs.appTheme = AppCompatDelegate.MODE_NIGHT_NO
         AppCompatDelegate.setDefaultNightMode(prefs.appTheme)
         super.onCreate(savedInstanceState)
         if (prefs.boldFont) theme.applyStyle(R.style.BoldFontOverlay, true)
+        when (prefs.fontFamily) {
+            Constants.FontFamily.SYSTEM -> {} // no overlay; use theme default
+            Constants.FontFamily.SANS_LIGHT -> theme.applyStyle(R.style.FontSansLightOverlay, true)
+            Constants.FontFamily.SANS -> theme.applyStyle(R.style.FontSansOverlay, true)
+            Constants.FontFamily.SERIF -> theme.applyStyle(R.style.FontSerifOverlay, true)
+            Constants.FontFamily.MONO -> theme.applyStyle(R.style.FontMonoOverlay, true)
+            Constants.FontFamily.CONDENSED -> theme.applyStyle(R.style.FontCondensedOverlay, true)
+            Constants.FontFamily.NDOT -> theme.applyStyle(R.style.FontNdotOverlay, true)
+        }
         if (isEinkDisplay() || isSystemAnimationsDisabled()) theme.applyStyle(R.style.NoAnimationOverlay, true)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -127,11 +137,13 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+        OlLogger.i("MainActivity", "onStart")
         restartLauncherOrCheckTheme()
     }
 
     override fun onResume() {
         super.onResume()
+        OlLogger.i("MainActivity", "onResume")
         isResumed = true
         viewModel.isPrivateSpaceToggling = false
         viewModel.getAppList()
@@ -168,32 +180,26 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStop() {
         isResumed = false
+        OlLogger.i("MainActivity", "onStop – dest=${navController.currentDestination?.label}")
         backToHomeScreen()
         super.onStop()
     }
 
     override fun onUserLeaveHint() {
+        OlLogger.i("MainActivity", "onUserLeaveHint")
         backToHomeScreen()
         super.onUserLeaveHint()
     }
 
     override fun onNewIntent(intent: Intent?) {
-        // Home button for recents feature disabled
-        // val alreadyHome = navController.currentDestination?.id == R.id.mainFragment
+        OlLogger.i("MainActivity", "onNewIntent")
         backToHomeScreen()
-        // if (alreadyHome && isResumed && prefs.homeButtonShowRecents)
-        //     viewModel.showRecentApps.call()
         super.onNewIntent(intent)
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         AppCompatDelegate.setDefaultNightMode(prefs.appTheme)
-        if (prefs.dailyWallpaper && AppCompatDelegate.getDefaultNightMode() == AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM) {
-            setPlainWallpaper()
-            viewModel.setWallpaperWorker()
-            recreate()
-        }
     }
 
     private fun initObservers(viewModel: MainViewModel) {
@@ -215,41 +221,11 @@ class MainActivity : AppCompatActivity() {
                     showMessage(R.string.app_name, R.string.welcome_to_olauncher_settings, R.string.okay) {}
                 }
 
-                Constants.Dialog.WALLPAPER -> {
-                    prefs.wallpaperMsgShown = true
-                    prefs.userState = Constants.UserState.REVIEW
-                    showMessage(R.string.did_you_know, R.string.wallpaper_message, R.string.enable) {
-                        prefs.dailyWallpaper = true
-                        viewModel.setWallpaperWorker()
-                        showToast(getString(R.string.your_wallpaper_will_update_shortly))
-                    }
-                }
+                Constants.Dialog.REVIEW -> { /* removed */ }
 
-                Constants.Dialog.REVIEW -> {
-                    prefs.userState = Constants.UserState.RATE
-                    showMessage(R.string.hey, R.string.review_message, R.string.leave_a_review) {
-                        prefs.rateClicked = true
-                        showToast("😇❤️")
-                        rateApp()
-                    }
-                }
+                Constants.Dialog.RATE -> { /* removed */ }
 
-                Constants.Dialog.RATE -> {
-                    prefs.userState = Constants.UserState.SHARE
-                    showMessage(R.string.app_name, R.string.rate_us_message, R.string.rate_now) {
-                        prefs.rateClicked = true
-                        showToast("🤩❤️")
-                        rateApp()
-                    }
-                }
-
-                Constants.Dialog.SHARE -> {
-                    prefs.shareShownTime = System.currentTimeMillis()
-                    showMessage(R.string.hey, R.string.share_message, R.string.share_now) {
-                        showToast("😊❤️")
-                        shareApp()
-                    }
-                }
+                Constants.Dialog.SHARE -> { /* removed */ }
 
                 Constants.Dialog.HIDDEN -> {
                     showMessage(R.string.hidden_apps, R.string.hidden_apps_message, R.string.okay) {
@@ -261,17 +237,7 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
 
-                Constants.Dialog.DIGITAL_WELLBEING -> {
-                    showMessage(R.string.screen_time, R.string.app_usage_message, R.string.permission) {
-                        startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
-                    }
-                }
-
-                Constants.Dialog.PRO_MESSAGE -> {
-                    showMessage(R.string.hey, R.string.pro_message, R.string.olauncher_pro) {
-                        openUrl(Constants.URL_OLAUNCHER_PRO)
-                    }
-                }
+                Constants.Dialog.PRO_MESSAGE -> { /* removed */ }
             }
         }
     }
@@ -282,57 +248,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun checkForMessages() {
-        if (prefs.firstOpenTime == 0L)
-            prefs.firstOpenTime = System.currentTimeMillis()
-
-        val calendar = Calendar.getInstance()
-        val dayOfYear = calendar.get(Calendar.DAY_OF_YEAR)
-        if (dayOfYear == 1 && dayOfYear != prefs.shownOnDayOfYear) {
-            prefs.shownOnDayOfYear = dayOfYear
-            showMessage(R.string.hey, R.string.new_year_wish, R.string.cheers) {}
-            return
-        } else if (dayOfYear == 32 && dayOfYear != prefs.shownOnDayOfYear) {
-            prefs.shownOnDayOfYear = dayOfYear
-            showMessage(R.string.hey, R.string.new_year_wish_1, R.string.cheers) {}
-            return
-        }
-
-        when (prefs.userState) {
-            Constants.UserState.START -> {
-                if (prefs.firstOpenTime.hasBeenMinutes(10))
-                    prefs.userState = Constants.UserState.WALLPAPER
-            }
-
-            Constants.UserState.WALLPAPER -> {
-                if (prefs.wallpaperMsgShown || prefs.dailyWallpaper)
-                    prefs.userState = Constants.UserState.REVIEW
-                else if (isOlauncherDefault(this))
-                    viewModel.showDialog.postValue(Constants.Dialog.WALLPAPER)
-            }
-
-            Constants.UserState.REVIEW -> {
-                if (prefs.rateClicked)
-                    prefs.userState = Constants.UserState.SHARE
-                else if (isOlauncherDefault(this) && prefs.firstOpenTime.hasBeenHours(1))
-                    viewModel.showDialog.postValue(Constants.Dialog.REVIEW)
-            }
-
-            Constants.UserState.RATE -> {
-                if (prefs.rateClicked)
-                    prefs.userState = Constants.UserState.SHARE
-                else if (isOlauncherDefault(this)
-                    && prefs.firstOpenTime.isDaySince() >= 7
-                    && calendar.get(Calendar.HOUR_OF_DAY) >= 16
-                ) viewModel.showDialog.postValue(Constants.Dialog.RATE)
-            }
-
-            Constants.UserState.SHARE -> {
-                if (isOlauncherDefault(this) && prefs.firstOpenTime.hasBeenDays(14)
-                    && prefs.shareShownTime.isDaySince() >= 70
-                    && calendar.get(Calendar.HOUR_OF_DAY) >= 16
-                ) viewModel.showDialog.postValue(Constants.Dialog.SHARE)
-            }
-        }
+        // Promotional popups removed in Olauncher++
     }
 
     @SuppressLint("SourceLockedOrientationActivity")
@@ -344,16 +260,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun backToHomeScreen() {
-        if (viewModel.isPrivateSpaceToggling) return
+        if (viewModel.isPrivateSpaceToggling || documentPickerActive) return
         messageDialog?.dismiss()
-        if (navController.currentDestination?.id != R.id.mainFragment)
+        val dest = navController.currentDestination?.id
+        if (dest != R.id.mainFragment) {
+            OlLogger.w("MainActivity", "backToHomeScreen – popping from dest=$dest")
             navController.popBackStack(R.id.mainFragment, false)
-    }
-
-    private fun setPlainWallpaper() {
-        if (this.isDarkThemeOn())
-            setPlainWallpaper(this, android.R.color.black)
-        else setPlainWallpaper(this, android.R.color.white)
+        }
     }
 
     private fun openLauncherChooser(resetFailed: Boolean) {
@@ -365,6 +278,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun restartLauncherOrCheckTheme(forceRestart: Boolean = false) {
         if (forceRestart || prefs.launcherRestartTimestamp.hasBeenHours(4)) {
+            OlLogger.w("MainActivity", "restartLauncherOrCheckTheme – recreating (forced=$forceRestart)")
             prefs.launcherRestartTimestamp = System.currentTimeMillis()
             cacheDir.deleteRecursively()
             recreate()

@@ -1,13 +1,22 @@
 <resources>
-    <string name="app_name" translatable="false">Olauncher</string>
+    <string name="app_name" translatable="false">Olauncher++</string>
     <string name="github" translatable="false">Github</string>
     <string name="lock_layout_description" translatable="false">lock layout description to be used a unique id to lock screen</string>
     <!-- Home button for recents feature disabled -->
     <!-- <string name="recents_layout_description" translatable="false">recents layout description to be used a unique id to show recent apps</string> -->
     <string name="olauncher_pro" translatable="false">Olauncher Pro</string>
     <string name="digital_minimalism" translatable="false"><u>Digital Minimalism</u></string>
-    <string name="new_app_note_safe" translatable="false"><u>Note to Self</u>\n<sub><small>(Ad-Free)</small></sub></string>
-    <string name="new_app_minimal_todo_lists" translatable="false"><u>Minimal Todo Lists</u>\n<sub><small>(Ad-Free)</small></sub></string>
+    <string name="font_family" translatable="false">Font</string>
+    <string name="font_system" translatable="false">System</string>
+    <string name="font_sans_light" translatable="false">Sans Light</string>
+    <string name="font_sans" translatable="false">Sans</string>
+    <string name="font_serif" translatable="false">Serif</string>
+    <string name="font_mono" translatable="false">Mono</string>
+    <string name="font_condensed" translatable="false">Condensed</string>
+    <string name="font_ndot" translatable="false">Ndot</string>
+    <string name="clock_font_family" translatable="false">Clock font</string>
+    <string name="clock_size" translatable="false">Clock size</string>
+    <string name="clock_top_margin" translatable="false">Clock top margin</string>
     <string name="day_battery" formatted="false" translatable="false">%s, %d%%</string>
     <string name="tag_0" translatable="false">0</string>
     <string name="tag_1" translatable="false">1</string>
@@ -18,16 +27,23 @@
     <string name="tag_6" translatable="false">6</string>
     <string name="tag_7" translatable="false">7</string>
     <string name="tag_8" translatable="false">8</string>
-    <string name="time_spent_min" translatable="false"><b>%1$sm</b></string>
-    <string name="time_spent_hour" translatable="false">%1$sh %2$sm</string>
 
-    <string name="x_twitter" translatable="false">X/Twitter</string>
     <string name="instagram" translatable="false">Instagram</string>
 
     <string name="app">App</string>
+    <string name="none">None</string>
+    <string name="choose_app">Choose app…</string>
+    <string name="backup_restore" translatable="false">Backup &amp; Restore</string>
+    <string name="export_config" translatable="false">Export config</string>
+    <string name="export_action" translatable="false">Export</string>
+    <string name="import_config" translatable="false">Import config</string>
+    <string name="import_action" translatable="false">Import</string>
+    <string name="config_exported" translatable="false">Config exported</string>
+    <string name="config_export_failed" translatable="false">Export failed — could not write the file</string>
+    <string name="config_imported" translatable="false">Config imported — applying</string>
+    <string name="config_import_failed" translatable="false">Import failed — invalid file</string>
     <string name="set_as_default_launcher">Set as default launcher</string>
     <string name="set_as_default_launcher_u"><u>Set as default launcher</u></string>
-    <string name="set_as_default_launcher_first">Set Olauncher default first</string>
     <string name="app_text_color">Text color</string>
     <string name="double_tap_to_lock_screen">Double tap to lock</string>
     <string name="home_button_show_recents">Home button for recents</string>
@@ -51,7 +67,6 @@
     <string name="donate">Donate</string>
     <string name="swipe_up_for_apps">1. Swipe up for all apps\n2. Long press anywhere for settings</string>
     <string name="apps_on_home_screen">Apps on home screen</string>
-    <string name="daily_wallpaper_update">Daily new wallpaper</string>
     <string name="left">Left</string>
     <string name="right">Right</string>
     <string name="center">Center</string>
@@ -77,6 +92,15 @@
     <string name="show_date_time">Show date time</string>
     <string name="appearance">Appearance</string>
     <string name="gestures">Gestures</string>
+    <string name="system_gestures">System-wide gestures</string>
+    <string name="system_gestures_summary">Swipe strip at the bottom of the screen, works in any app. Needs the accessibility service.</string>
+    <string name="gesture_swipe_up">Swipe up → Home</string>
+    <string name="gesture_swipe_up_hold">Swipe up &amp; hold → Recents</string>
+    <string name="gesture_swipe_side">Swipe sideways → Back</string>
+    <string name="gesture_swipe_down">Swipe down → Notifications</string>
+    <string name="system_gestures_enable_first">Turn on the Olauncher++ accessibility service first. Tap System-wide gestures again after enabling it.</string>
+    <string name="system_gestures_disclosure_title">Accessibility permission for gestures</string>
+    <string name="system_gestures_disclosure">Olauncher++ can show a small invisible strip at the bottom of the screen that detects swipes in any app and performs system actions: go home, show recents, go back and open notifications. No screen content is read and nothing leaves your device. Continue to the accessibility settings to enable the service?</string>
     <string name="theme_mode">Theme mode</string>
     <string name="system_default">System</string>
     <string name="dark">Dark</string>
@@ -91,14 +115,9 @@
     <!--         \n\nIf you have a moment to spare, could you please share Olauncher with others? Olauncher needs people. More importantly, people need Olauncher.</string>-->
     <string name="keyboard_message">Hi, keyboard is the fastest way to find and launch apps in Olauncher. Can we request you to keep this On for a few more days and then decide?
         \n\nThe choice is always yours.</string>
-    <string name="digital_wellbeing_message">If you want to set time limits for certain apps, Digital Wellbeing feature of Android can help you do it.           Please search for Digital Wellbeing in your phone settings and enable it.</string>
-    <string name="app_usage_message">To show/hide your screen time on the home screen, please allow or disallow the app usage permission.
-        \n\nNote: No app usage data is collected. Everything is processed on your device.</string>
     <string name="pro_message">Olauncher also has a pro version called Pro Launcher. It has extra features like weather, widgets, fonts, folders, AMOLED wallpapers, and so on.
         \n\nIt\'s also the best way to support the developers of Olauncher. Check it out!</string>
-    <string name="wallpaper_message">Olauncher offers beautiful new wallpapers daily. Give your homescreen a fresh new look every day, for free!
-        \n\nWant to try it?</string>
-    <string name="accessibility_service_description">The accessibility permission is required to enable the gesture - double tap to lock . Any data acquired by Olauncher via this service will not leave your device.</string>
+    <string name="accessibility_service_description">The accessibility permission is required to enable the gesture features - double tap to lock, and system-wide navigation gestures (swipe up for home, swipe up and hold for recents, swipe sideways for back, swipe down for notifications). A small invisible strip at the bottom of the screen detects these swipes and performs the matching system action. Any data acquired by Olauncher via this service will not leave your device.</string>
     <string name="support_olauncher_for_free">Support Olauncher for free by using our Amazon affiliate link.</string>
     <string name="support_olauncher_message">Every time you buy something using our link, we get a small commission. Please save the link and use it whenever you shop online.\nThank you!</string>
     <string name="open">Open link</string>
@@ -148,8 +167,6 @@
     <string name="swipe_right_app_enabled">Swipe right app enabled</string>
     <string name="swipe_left_app_disabled">Swipe left app disabled</string>
     <string name="swipe_right_app_disabled">Swipe right app disabled</string>
-    <string name="your_wallpaper_will_update_shortly">Your wallpaper will update shortly</string>
-    <string name="olauncher_is_not_default_launcher">Olauncher is not default. Wallpaper update will fail.</string>
     <string name="long_press_to_enable">Long press to enable</string>
     <string name="no_hidden_apps">No hidden apps</string>
     <string name="hidden_apps">Hidden apps</string>
@@ -157,7 +174,6 @@
     <string name="adapter_hide">Hide</string>
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">Are you using your phone, or is your phone using you?</string>
     <string name="about_olauncher">About and FAQs</string>
-    <string name="screen_time">Screen time</string>
     <string name="learn_more">Learn more</string>
     <string name="did_you_know">Did you know?</string>
     <string name="leave_a_review">Leave a review</string>

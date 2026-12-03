@@ -3,7 +3,6 @@
     <string name="app">アプリ</string>
     <string name="set_as_default_launcher">デフォルトのランチャーとして設定</string>
     <string name="set_as_default_launcher_u"><u>デフォルトのランチャーとして設定</u></string>
-    <string name="set_as_default_launcher_first">まず Olauncher をデフォルトに設定してください</string>
     <string name="_0">0</string>
     <string name="_1">1</string>
     <string name="_2">2</string>
@@ -18,8 +17,6 @@
     <string name="cool">いいね！</string>
 
     <string name="tip_start_typing_for_rename">ヒント: 入力を開始するとアプリの名前変更オプションが表示されます</string>
-    <string name="your_wallpaper_will_update_shortly">壁紙は間もなく更新されます</string>
-    <string name="olauncher_is_not_default_launcher">Olauncher はデフォルトのランチャーではありません。壁紙の更新は失敗します。</string>
     <string name="long_press_to_enable">長押しして有効にします</string>
     <string name="no_hidden_apps">非表示のアプリはありません</string>
     <string name="hidden_apps">非表示のアプリ</string>
@@ -68,7 +65,6 @@
     <string name="donate">寄付</string>
     <string name="swipe_up_for_apps">1. 上にスワイプしてすべてのアプリを表示します\n2. 設定を行うには任意の場所を長押しします</string>
     <string name="apps_on_home_screen">ホーム画面のアプリ</string>
-    <string name="daily_wallpaper_update">毎日新しい壁紙</string>
     <string name="left">左</string>
     <string name="right">右</string>
     <string name="center">中心</string>
@@ -90,14 +86,8 @@
     <string name="rate_us_message">こんにちは、このメッセージは二度と表示されません。\n\nOlauncher が役に立っているなら、5 つ星のレビューを残していただけませんか？ 私たちにとって大きな励みになります。ありがとうございます！</string>
     <string name="share_message">皆さんの助けが必要です！ Olauncher とその良さを誰もが知るべきだと考えていますが、私たちだけでは実現できません。\n\nOlauncher を友人、家族、フォロワーと共有していただけませんか？ ご支援ありがとうございます！ ❤</string>
     <string name="keyboard_message">こんにちは、キーボードは Olauncher でアプリを見つけて起動する最も速い方法です。あと数日間オンにしたままにして、それから判断していただけませんか？\n\n選択は常にあなた次第です。</string>
-    <string name="digital_wellbeing_message">特定のアプリに時間制限を設定したい場合は、Android の Digital Wellbeing 機能を使用すると便利です。
-        \n\n携帯電話の設定で Digital Wellbeing を検索し、有効にしてください。</string>
-    <string name="app_usage_message">ホーム画面で画面時間を表示/非表示するには、アプリの使用権限を許可または拒否してください。
-        \n\n注意: アプリの使用データは収集されません。すべての処理はあなたのデバイスで行われます。</string>
     <string name="pro_message">OlauncherにはPro Launcherというプロ版もあります。天気、ウィジェット、フォント、フォルダー、AMOLED壁紙などの追加機能があります。
         \n\nOlauncherの開発者をサポートするための最良の方法でもあります。チェックしてみてください！</string>
-    <string name="wallpaper_message">Olauncherは毎日美しい新しい壁紙を提供します。毎日ホーム画面に新しい外観を無料で提供！
-        \n\n試してみますか？</string>
     <string name="accessibility_service_description">ダブルタップでロックのジェスチャーを有効にするには、ユーザー補助の権限が必要です。このサービスを通じて Olauncher が取得したデータがデバイスの外に出ることはありません。</string>
     <string name="support_olauncher_for_free">Amazon アフィリエイト リンクを使用して、Olauncher を無料でサポートしてください。</string>
     <string name="support_olauncher_message">リンクを使って何かを購入していただくたびに、私たちは少額の手数料を受け取ります。リンクを保存して、オンラインショッピングの際にご利用ください。\nありがとうございます！</string>
@@ -119,7 +109,6 @@
     <string name="swipe_left_app_enabled">左スワイプアプリを有効にしました</string>
     <string name="swipe_right_app_enabled">右スワイプアプリを有効にしました</string>
     <string name="swipe_left_app_disabled">左スワイプアプリを無効にしました</string>
-    <string name="screen_time">スクリーンタイム</string>
     <string name="swipe_right_app_disabled">右スワイプアプリを無効にしました</string>
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">あなたは電話を使っていますか、それともあなたの電話があなたを使っていますか？</string>
     <string name="about_olauncher">アプリについてと FAQ</string>

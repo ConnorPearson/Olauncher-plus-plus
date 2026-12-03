@@ -2,7 +2,6 @@
     <string name="app">Aplicație</string>
     <string name="set_as_default_launcher">Setează ca launcher implicit</string>
     <string name="set_as_default_launcher_u"><u>Setează ca launcher implicit</u></string>
-    <string name="set_as_default_launcher_first">Setează mai întâi Olauncher ca implicit</string>
     <string name="app_text_color">Culoare text</string>
     <string name="double_tap_to_lock_screen">Atinge dublu pentru blocare</string>
     <string name="home_button_show_recents">Buton Acasă pentru aplicații recente</string>
@@ -23,7 +22,6 @@
     <string name="donate">Donează</string>
     <string name="swipe_up_for_apps">1. Glisează în sus pentru toate aplicațiile\n2. Apasă lung oriunde pentru setări</string>
     <string name="apps_on_home_screen">Aplicații pe ecranul de start</string>
-    <string name="daily_wallpaper_update">Fundal nou zilnic</string>
     <string name="left">Stânga</string>
     <string name="right">Dreapta</string>
     <string name="center">Centru</string>
@@ -61,13 +59,8 @@
         \n\nAi putea distribui Olauncher prietenilor, familiei și urmăritorilor tăi? Îți mulțumim pentru sprijin! ❤</string>
     <string name="keyboard_message">Salut, tastatura este cea mai rapidă modalitate de a găsi și lansa aplicații în Olauncher. Te putem ruga să o lași activată câteva zile în plus și apoi să decizi?
         \n\nAlegerea îți aparține întotdeauna.</string>
-    <string name="digital_wellbeing_message">Dacă vrei să setezi limite de timp pentru anumite aplicații, funcția Bunăstare digitală din Android te poate ajuta. Caută Bunăstare digitală în setările telefonului și activeaz-o.</string>
-    <string name="app_usage_message">Pentru a afișa/ascunde timpul petrecut pe ecran de pe ecranul de start, permite sau refuză permisiunea de utilizare a aplicațiilor.
-        \n\nNotă: Nu se colectează date privind utilizarea aplicațiilor. Totul este procesat pe dispozitivul tău.</string>
     <string name="pro_message">Olauncher are și o versiune pro numită Pro Launcher. Aceasta are funcții suplimentare precum vremea, widgeturi, fonturi, foldere, fundaluri AMOLED și altele.
         \n\nEste, de asemenea, cea mai bună modalitate de a sprijini dezvoltatorii Olauncher. Aruncă o privire!</string>
-    <string name="wallpaper_message">Olauncher oferă fundaluri noi și frumoase zilnic, gratuit. Dă ecranului tău de start un aspect nou în fiecare zi, gratis!
-        \n\nVrei să încerci?</string>
     <string name="accessibility_service_description">Permisiunea de accesibilitate este necesară pentru a activa gestul - atinge dublu pentru blocare. Niciun fel de date obținute de Olauncher prin acest serviciu nu părăsesc dispozitivul tău.</string>
     <string name="support_olauncher_for_free">Sprijină Olauncher gratuit folosind linkul nostru afiliat Amazon.</string>
     <string name="support_olauncher_message">De fiecare dată când cumperi ceva folosind linkul nostru, primim un mic comision. Te rugăm să salvezi linkul și să îl folosești ori de câte ori faci cumpărături online.\nMulțumim!</string>
@@ -114,8 +107,6 @@
     <string name="swipe_right_app_enabled">Aplicație la glisare dreapta activată</string>
     <string name="swipe_left_app_disabled">Aplicație la glisare stânga dezactivată</string>
     <string name="swipe_right_app_disabled">Aplicație la glisare dreapta dezactivată</string>
-    <string name="your_wallpaper_will_update_shortly">Fundalul tău se va actualiza în curând</string>
-    <string name="olauncher_is_not_default_launcher">Olauncher nu este implicit. Actualizarea fundalului va eșua.</string>
     <string name="long_press_to_enable">Apasă lung pentru a activa</string>
     <string name="no_hidden_apps">Nicio aplicație ascunsă</string>
     <string name="hidden_apps">Aplicații ascunse</string>
@@ -123,7 +114,6 @@
     <string name="adapter_hide">Ascunde</string>
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">Îți folosești telefonul sau telefonul te folosește pe tine?</string>
     <string name="about_olauncher">Despre și întrebări frecvente</string>
-    <string name="screen_time">Timp pe ecran</string>
     <string name="learn_more">Află mai multe</string>
     <string name="did_you_know">Știai că?</string>
     <string name="leave_a_review">Lasă o recenzie</string>
